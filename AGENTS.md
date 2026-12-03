@@ -2,14 +2,11 @@
 
 This repository holds Aaron's native dotfiles. Personal skills and global agent instructions live in `~/projects/agent-plugins` ([aaron-pak/agent-plugins](https://github.com/aaron-pak/agent-plugins)). Work with the user conversationally.
 
-For machine setup, installing a personal plugin, repairing links, or changing agent configuration, use `.codex/skills/configure-machine/SKILL.md`.
-
 ## Ownership
 
 - `home/` mirrors `~/` and contains native configuration we own. Inspect and link the selected files or wholly owned directories; it is not a blanket installation manifest.
 - Shared global instructions live in `agent-plugins/instructions/AGENTS.md`, linked to `~/.codex/AGENTS.md`. `instructions/CLAUDE.md` imports `~/.codex/AGENTS.md`, is linked to `~/.claude/CLAUDE.md`, and may add Claude-only guidance.
 - Root `AGENTS.md` describes this repository. Root `CLAUDE.md` imports it. Neither is the global instruction file.
-- `.codex/skills/configure-machine/` is this repository's maintenance skill; `.claude/skills/configure-machine` links to it for Claude discovery.
 - Personal skills are plugins in the `agent-plugins` marketplace; a plugin holds one skill or a few that are used together. Install each with the harness's plugin commands for the requested tool and scope. A project installation must not silently become a global installation.
 - Settings, plugins, credentials, caches, sessions, and generated harness wiring stay local. There is no shared-settings baseline or installation registry.
 - `Brewfile` records portable Homebrew packages. Use Homebrew directly.
@@ -18,20 +15,13 @@ The stable checkout is normally `~/projects/dotfiles`. Inspect Git status and li
 
 ## Filesystem operations
 
-There is no dedicated dotfiles CLI or Stow dependency. The agent chooses sources and destinations and resolves conflicts from actual file contents. Use the standard-library Python helper `.codex/skills/configure-machine/scripts/link.py` when creating a link: it previews, treats an existing correct link as a no-op, and refuses occupied destinations or symlinked parents. See the skill for examples and scope decisions.
+There is no dedicated dotfiles CLI or Stow dependency. The agent chooses sources and destinations and resolves conflicts from actual file contents. Create links with `ln -s` after inspecting the destination: treat an existing correct link as a no-op, and do not replace an occupied destination or link through a symlinked parent without checking with the user.
 
 Keep real directories for app homes such as `~/.codex` and `~/.claude`, and for skill discovery directories. Native shell/file operations are appropriate for inspected copies, moves, and unlinks; preserve unique local content before replacing it. Removing one installation must not delete its library source or other installations.
 
 ## Verification
 
-Run the helper's isolated filesystem tests after changing it:
-
-```sh
-python3 -W error -m unittest discover -s .codex/skills/configure-machine/tests -v
-git diff --check
-```
-
-Tests must pass without warnings or failures. They cover file and directory links, arbitrary project destinations, previews, conflicts, and symlinked parents using temporary directories. There is no TypeScript build or package installation step.
+Run `git diff --check` before committing. There is no build, test suite, or package installation step.
 
 After installation, verify link targets and actual discovery in the intended harness and scope. Report what changed and anything still requiring user action. For application configuration, check the relevant behavior when practical.
 

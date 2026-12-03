@@ -2,11 +2,10 @@
 
 Personal configuration maintained with an agent. Open this repository in Codex or Claude Code and ask for the change you want: “link my Ghostty config,” “install eli5 for Claude in this project,” or “set up this Mac.”
 
-On a new Mac, install and sign into the intended harness, clone this repository to `~/projects/dotfiles`, open it as the working directory, and ask the agent to finish setup. [AGENTS.md](AGENTS.md) and the [configure-machine skill](.codex/skills/configure-machine/SKILL.md) explain the ownership and workflow.
+On a new Mac, install and sign into the intended harness, clone this repository to `~/projects/dotfiles`, open it as the working directory, and ask the agent to finish setup. [AGENTS.md](AGENTS.md) explains the ownership and workflow.
 
 ## Where things live
 
-- `.codex/skills/configure-machine/`: the skill for maintaining this repository, also exposed to Claude through a link in `.claude/skills/`.
 - `home/`: native application configs.
 - `Brewfile`: portable Homebrew packages.
 
@@ -16,11 +15,10 @@ Harness settings, plugin installations, and authentication stay local. There is 
 
 ## Linking and verification
 
-The agent inspects existing files and chooses explicit sources and destinations. A small [Python helper](.codex/skills/configure-machine/scripts/link.py) handles link creation with conflict checks; its usage and examples live in the configuration skill. Python 3 is its only runtime requirement, with no third-party packages.
+The agent inspects existing files and chooses explicit sources and destinations, then creates each link with `ln -s` after checking that the destination is free. There are no runtime requirements beyond the shell.
 
-To test the helper:
+Before committing, run:
 
 ```sh
-python3 -W error -m unittest discover -s .codex/skills/configure-machine/tests -v
 git diff --check
 ```
